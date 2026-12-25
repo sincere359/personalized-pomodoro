@@ -1,0 +1,110 @@
+{
+  "note": "全部音频为程序合成原创素材，无第三方版权",
+  "items": [
+    {
+      "file": "amb_white.ogg",
+      "kind": "ambience",
+      "name": "白噪音",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_rain.ogg",
+      "kind": "ambience",
+      "name": "雨声",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_thunder.ogg",
+      "kind": "ambience",
+      "name": "雷雨",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_cafe.ogg",
+      "kind": "ambience",
+      "name": "咖啡店",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_forest.ogg",
+      "kind": "ambience",
+      "name": "森林鸟鸣",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_ocean.ogg",
+      "kind": "ambience",
+      "name": "海浪",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_stream.ogg",
+      "kind": "ambience",
+      "name": "溪流",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_fire.ogg",
+      "kind": "ambience",
+      "name": "篝火",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_keys.ogg",
+      "kind": "ambience",
+      "name": "键盘敲击",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_pages.ogg",
+      "kind": "ambience",
+      "name": "翻书声",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_wind.ogg",
+      "kind": "ambience",
+      "name": "风声",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "amb_night.ogg",
+      "kind": "ambience",
+      "name": "夜晚虫鸣",
+      "source": "自制合成（tools/audio_gen.py，噪声+滤波+调制）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "alert_1.ogg",
+      "kind": "alert",
+      "name": "内置 1 · 双音上行",
+      "source": "自制合成（tools/audio_gen.py，正弦叠加包络）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "alert_2.ogg",
+      "kind": "alert",
+      "name": "内置 2 · 三音风铃",
+      "source": "自制合成（tools/audio_gen.py，正弦叠加包络）",
+      "license": "原创自制，随本应用使用"
+    },
+    {
+      "file": "alert_3.ogg",
+      "kind": "alert",
+      "name": "内置 3 · 木鱼钟声",
+      "source": "自制合成（tools/audio_gen.py，正弦叠加包络）",
+      "license": "原创自制，随本应用使用"
+    }
+  ]
+}

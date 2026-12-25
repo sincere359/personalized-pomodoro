@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>番茄钟原型 · 方案 C 格物</title>
+<link rel="stylesheet" href="assets/pomo-base.css">
+<link rel="stylesheet" href="assets/theme-c.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <div class="side-kicker">番茄钟 · 原型方案 C</div>
+    <h1>格物</h1>
+    <p>硬边框、编号区块、等宽标签与巨字倒计时。把番茄钟当作一件趁手的工具：直白、利落、没有多余装饰。</p>
+    <div class="side-demo">
+      <div class="side-label">原型演示工具（仅原型可见）</div>
+      <button class="demo-btn" data-demo="leave" disabled>模拟离开 App（触发封锁遮罩）</button>
+      <button class="demo-btn" data-demo="fast" disabled>跳过本段（快进到本段结束）</button>
+      <button class="demo-btn" data-demo="onboard">重新查看权限引导</button>
+      <button class="demo-btn" data-demo="reset">重置演示数据（清空首次引导标记）</button>
+    </div>
+    <div class="side-links">
+      <a href="index.html">← 返回三个方案对比</a>
+      <a href="design.md">产品设计文档 design.md</a>
+      <a href="原型A-暖纸.html">切到方案 A · 暖纸</a>
+      <a href="原型B-墨夜.html">切到方案 B · 墨夜</a>
+    </div>
+  </aside>
+  <div class="phone-wrap">
+    <div class="phone" id="phone"></div>
+    <div class="phone-caption">方案 C · 格物 — 390 × 844 可交互原型</div>
+  </div>
+</div>
+<script src="assets/pomo-core.js"></script>
+<script src="assets/pomo-ui.js"></script>
+<script>
+  PomoUI.mount({ concept: 'c', theme: 'light', accent: '#E5484D', accentName: '番茄红', clockStyle: 'minimal', onboardKey: 'pomo-c-onboard-v1' });
+</script>
+</body>
+</html>

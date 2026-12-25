@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>番茄钟 · 三个高保真原型方案</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #111110; color: #F3F2EC;
+    font-family: -apple-system, "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-image: radial-gradient(rgba(243,242,236,.10) 1px, transparent 1px); background-size: 24px 24px;
+    padding: 56px 28px 48px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .kicker { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .2em; color: #A9A69C; margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+  .lead { margin: 0 0 34px; color: #B9B6AB; font-size: 14px; line-height: 1.8; max-width: 640px; }
+  .lead code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #F3F2EC; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    border: 1.5px solid #F3F2EC; background: #161614; box-shadow: 7px 7px 0 #F3F2EC;
+    transition: transform .18s ease, box-shadow .18s ease; min-height: 440px; overflow: hidden;
+  }
+  .card:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 #F3F2EC; }
+  .preview { height: 188px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .preview .mini { position: relative; width: 122px; height: 150px; border-radius: 20px; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .preview .mini b { font-size: 21px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .preview .mini i { display: block; font-style: normal; opacity: .62; font-size: 8px; letter-spacing: .1em; }
+  .preview .mini .line { width: 46px; height: 3px; border-radius: 3px; }
+  .preview .ghost { position: absolute; border-radius: 20px; opacity: .9; }
+  /* A 暖纸 */
+  .pv-a { background: #EFE6D6; }
+  .pv-a .mini { background: #FFFDF8; box-shadow: 0 18px 40px -22px rgba(80,60,30,.55); border: 1px solid #E4DAC9; }
+  .pv-a .mini b { color: #221F1A; font-family: "Songti SC", "STSong", Georgia, serif; font-weight: 600; font-size: 24px; }
+  .pv-a .mini i { color: #8D8375; }
+  .pv-a .mini .line { background: #E5484D; }
+  .pv-a .mini .ring { position: absolute; inset: 22px 12px; border-radius: 50%; border: 3px solid #E5484D; border-right-color: #EADFD0; opacity: .8; }
+  .pv-a .mini .pill { width: 56px; height: 14px; border-radius: 14px; background: #231F19; }
+  /* B 墨夜 */
+  .pv-b { background: radial-gradient(60% 70% at 50% 45%, rgba(255,107,61,.28), transparent 72%), #07080B; }
+  .pv-b .mini { background: #0B0C10; border: 1px solid #232733; box-shadow: 0 0 44px -10px rgba(255,107,61,.55); }
+  .pv-b .mini b { color: #F3F1EC; font-family: "DIN Alternate", "Bahnschrift", sans-serif; letter-spacing: .02em; }
+  .pv-b .mini i { color: #9BA0AE; }
+  .pv-b .mini .ring { position: absolute; inset: 20px 8px; border-radius: 50%; border: 5px solid #FF6B3D; border-left-color: #2A1A14; box-shadow: 0 0 18px rgba(255,107,61,.7); opacity: .95; }
+  .pv-b .mini .pill { width: 54px; height: 14px; border-radius: 14px; background: linear-gradient(118deg,#FFA24D,#FF6B3D 55%,#EF482B); box-shadow: 0 8px 18px -6px rgba(255,107,61,.7); }
+  /* C 格物 */
+  .pv-c { background: #111110; background-image: radial-gradient(rgba(243,242,236,.15) 1px, transparent 1px); background-size: 16px 16px; }
+  .pv-c .mini { background: #F5F4EE; border-radius: 4px; box-shadow: 6px 6px 0 #F3F2EC; align-items: flex-start; padding: 14px 12px; }
+  .pv-c .mini .tag { font-family: ui-monospace, Consolas, monospace; font-size: 8px; letter-spacing: .08em; color: #7D7B73; }
+  .pv-c .mini b { color: #111110; font-weight: 900; font-size: 26px; letter-spacing: -.04em; margin-top: 6px; }
+  .pv-c .mini .bar { width: 100%; height: 4px; background: #E8E6DD; border: 1px solid #111110; }
+  .pv-c .mini .bar span { display: block; width: 42%; height: 100%; background: #E5484D; }
+  .pv-c .mini .pill { width: 62px; height: 16px; background: #111110; box-shadow: 3px 3px 0 #E5484D; margin-top: 4px; }
+  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card-kicker { font-family: ui-monospace, Consolas, monospace; font-size: 10px; letter-spacing: .14em; color: #918E85; margin-bottom: 8px; }
+  .card h2 { margin: 0 0 4px; font-size: 28px; font-weight: 800; letter-spacing: .01em; }
+  .card .en { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; letter-spacing: .12em; color: #8C8980; margin-bottom: 12px; }
+  .card p { margin: 0 0 14px; color: #B7B4A9; font-size: 12.5px; line-height: 1.75; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tags span { font-size: 10.5px; padding: 3px 8px; border: 1px solid rgba(243,242,236,.28); color: #D8D5CA; }
+  .dots { display: flex; gap: 5px; margin-bottom: 16px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .pv-c-dots i { border-radius: 0; }
+  .open { display: inline-flex; align-items: center; justify-content: space-between; width: 100%; border: 1.5px solid #F3F2EC; padding: 11px 13px; font-size: 13px; font-weight: 700; letter-spacing: .02em; background: #F3F2EC; color: #111110; }
+  .card:hover .open { background: #E5484D; border-color: #E5484D; color: #fff; }
+  .card-b:hover .open { background: #FF6B3D; border-color: #FF6B3D; color: #1D0D06; }
+  .meta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; color: #A9A69C; font-size: 12.5px; line-height: 1.7; }
+  .meta a { color: #F3F2EC; text-decoration: none; border-bottom: 1px solid rgba(243,242,236,.35); padding-bottom: 2px; }
+  .meta a:hover { border-color: #E5484D; color: #FF7A6E; }
+  .meta .sep { opacity: .35; }
+  .rec { border: 1px dashed rgba(243,242,236,.28); padding: 16px 18px; margin-top: 26px; font-size: 12.5px; line-height: 1.8; color: #C4C1B6; }
+  .rec b { color: #F3F2EC; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .card { min-height: 0; } body { padding: 34px 18px 36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">POMODORO · ANDROID PROTOTYPE · V1.1</div>
+  <h1>一个番茄钟，三种气质</h1>
+  <p class="lead">依据《番茄钟-PRD.md》（v1.1）制作的三套高保真可交互原型，功能与交互完全一致，差异在视觉语言与页面布局。三个原型都是 390 × 844 的完整可点击应用：含首次权限引导、首页、专注大时钟、结束提醒、封锁遮罩、任务库、统计与设置。</p>
+
+  <div class="grid">
+    <a class="card card-a" href="原型A-暖纸.html">
+      <div class="preview pv-a">
+        <div class="mini"><span class="ring"></span><b>25:00</b><i>FOCUS · 01/04</i><span class="line"></span><span class="pill"></span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-kicker">方案 A · 日间首选</div>
+        <h2>暖纸</h2>
+        <div class="en">PAPER CALM</div>
+        <p>纸感米白、衬线大时钟与克制的细线。像一本摊开的笔记本，安静但不冷淡；首页无衬线小标签配衬线大数字，编辑感更强。</p>
+        <div class="tags"><span>米白纸感</span><span>衬线大时钟</span><span>细线分隔</span><span>克制留白</span></div>
+        <div class="dots"><i style="background:#F5F0E6"></i><i style="background:#231F19"></i><i style="background:#E5484D"></i><i style="background:#3E8A6C"></i><i style="background:#CFC1AC"></i></div>
+        <span class="open">打开原型 A · 暖纸 <span>→</span></span>
+      </div>
+    </a>
+
+    <a class="card card-b" href="原型B-墨夜.html">
+      <div class="preview pv-b">
+        <div class="mini"><span class="ring"></span><b>25:00</b><i>FOCUS · 02/04</i><span class="pill"></span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-kicker">方案 B · 夜间沉浸</div>
+        <h2>墨夜</h2>
+        <div class="en">NOCTURNE GLOW</div>
+        <p>深色底上的发光刻度环与悬浮胶囊导航。专注页只有时间、任务名和一点暖光，像一盏只照亮桌面的台灯；休息自动切为薄荷绿光晕。</p>
+        <div class="tags"><span>暗色优先</span><span>发光刻度环</span><span>胶囊悬浮导航</span><span>渐变主按钮</span></div>
+        <div class="dots"><i style="background:#090A0D"></i><i style="background:#13151B"></i><i style="background:#FF6B3D"></i><i style="background:#5BE3B4"></i><i style="background:#9BA0AE"></i></div>
+        <span class="open">打开原型 B · 墨夜 <span>→</span></span>
+      </div>
+    </a>
+
+    <a class="card card-c" href="原型C-格物.html">
+      <div class="preview pv-c">
+        <div class="mini">
+          <span class="tag">FOCUS · 02/04</span>
+          <span class="bar"><span></span></span>
+          <b>25:00</b>
+          <span class="tag">预计 15:30 结束</span>
+          <span class="pill"></span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-kicker">方案 C · 工具直白</div>
+        <h2>格物</h2>
+        <div class="en">BRUTAL GRID</div>
+        <p>硬边框、01–03 编号区块、等宽标签与巨字倒计时，把番茄钟当作一件趁手的工具。专注页纯数字极简，休息页整体反色，一眼区分状态。</p>
+        <div class="tags"><span>新粗野主义</span><span>编号区块</span><span>纯数字巨字</span><span>反色休息页</span></div>
+        <div class="dots pv-c-dots"><i style="background:#F3F2EC"></i><i style="background:#111110;border:1px solid #F3F2EC"></i><i style="background:#E5484D"></i><i style="background:#0E8A5F"></i><i style="background:#7D7B73"></i></div>
+        <span class="open">打开原型 C · 格物 <span>→</span></span>
+      </div>
+    </a>
+  </div>
+
+  <div class="rec">
+    <b>怎么试：</b>打开任意方案 → 完成首次引导 → 在首页点「开始专注」进入大时钟 → 用左侧「原型演示工具」的「模拟离开 App」查看封锁遮罩、「跳过本段」快进到结束提醒；设置里可以切换主题、主色与时钟样式。<br>
+    <b>怎么选：</b>详细对比、设计系统与取舍记录见 <a href="design.md" style="color:#F3F2EC">design.md</a>。三个方案共用一套逻辑和功能，选定方向后可直接沿用该主题继续做视觉细化与原生实现。
+  </div>
+
+  <div class="meta">
+    <a href="design.md">产品设计文档 design.md</a>
+    <span class="sep">/</span>
+    <a href="番茄钟-PRD.md">产品需求文档 PRD v1.1</a>
+    <span class="sep">/</span>
+    <span>建议桌面端 1280 宽浏览；手机宽度下原型自动全屏</span>
+  </div>
+</div>
+</body>
+</html>

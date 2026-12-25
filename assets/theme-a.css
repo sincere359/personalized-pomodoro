@@ -1,0 +1,151 @@
+/* 方案 A · 暖纸 Paper Calm —— 纸感米白 / 衬线大时钟 / 编辑式克制 */
+:root {
+  --bg: #F5F0E6;
+  --surface: #FFFDF8;
+  --surface-2: #EFE7D9;
+  --ink: #221F1A;
+  --ink-2: #6F675B;
+  --ink-3: #A39886;
+  --line: #E4DAC9;
+  --line-strong: #CFC1AC;
+  --ok: #3E8A6C;
+  --ok-rgb: 62, 138, 108;
+  --btn-bg: #231F19;
+  --btn-ink: #FBF7EE;
+  --hover: rgba(43, 36, 27, .045);
+  --card-shadow: 0 12px 30px -24px rgba(60, 44, 24, .45);
+  --font-ui: -apple-system, "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --font-label: -apple-system, "MiSans", "HarmonyOS Sans SC", "PingFang SC", sans-serif;
+  --radius-card: 20px;
+  --radius-btn: 18px;
+  --radius-sheet: 28px;
+  --radius-chip: 14px;
+  --stage-bg: #E6DCC9;
+  --side-ink: #2B241B;
+  --side-panel: rgba(255, 252, 244, .55);
+  --side-line: rgba(43, 36, 27, .13);
+  --side-hover: rgba(43, 36, 27, .06);
+  --phone-shadow: 0 0 0 10px #1E1B17, 0 0 0 11.5px #3B342B, 0 44px 90px -36px rgba(54, 40, 18, .6);
+  --focus-bg: radial-gradient(120% 70% at 50% 10%, #FCF8F0 0%, #F5F0E6 64%);
+  --ring-track: #E7DDCC;
+  --toast-bg: #231F19;
+  --toast-ink: #FBF7EE;
+  --danger: #C4382F;
+}
+:root[data-theme="dark"] {
+  --bg: #181613;
+  --surface: #221F1B;
+  --surface-2: #2B2722;
+  --ink: #F3EDE1;
+  --ink-2: #B7AD9D;
+  --ink-3: #867C6F;
+  --line: #373129;
+  --line-strong: #4E463A;
+  --ok: #63B58F;
+  --ok-rgb: 99, 181, 143;
+  --btn-bg: #F3EDE1;
+  --btn-ink: #1B1814;
+  --hover: rgba(255, 255, 255, .05);
+  --card-shadow: 0 12px 30px -24px rgba(0, 0, 0, .7);
+  --stage-bg: #14120F;
+  --side-ink: #EDE5D6;
+  --side-panel: rgba(255, 255, 255, .05);
+  --side-line: rgba(255, 255, 255, .12);
+  --side-hover: rgba(255, 255, 255, .07);
+  --phone-shadow: 0 0 0 10px #0B0A08, 0 0 0 11.5px #35302A, 0 44px 90px -34px rgba(0, 0, 0, .85);
+  --focus-bg: radial-gradient(120% 70% at 50% 10%, #23201C 0%, #181613 64%);
+  --ring-track: #332E27;
+  --toast-bg: #F3EDE1;
+  --toast-ink: #1B1814;
+}
+
+body, .stage { font-family: var(--font-ui); }
+.side h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: .04em; }
+.side-kicker { letter-spacing: .2em; }
+.side-demo { border-radius: 18px; }
+.demo-btn { border-radius: 12px; }
+
+/* 顶栏与首页 */
+.date { font-family: var(--font-display); font-size: 14.5px; letter-spacing: .08em; color: var(--ink-2); }
+.today-num b { font-family: var(--font-display); font-weight: 600; font-size: 21px; }
+.label-row .eyebrow::before {
+  content: ""; display: inline-block; width: 16px; height: 1px; background: var(--ink-3);
+  vertical-align: middle; margin-right: 8px; opacity: .7;
+}
+.eyebrow { letter-spacing: .16em; font-size: 11px; }
+.task-input {
+  font-family: var(--font-display); font-size: 23px; font-weight: 600; height: 54px;
+  border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
+  padding: 0 14px; letter-spacing: .01em; box-shadow: var(--card-shadow);
+}
+.task-input::placeholder { font-weight: 400; letter-spacing: .04em; font-size: 19px; }
+.ghost-pill { border-radius: 16px; height: 54px; background: transparent; border-color: var(--line-strong); color: var(--ink-2); }
+.chip { border-radius: 14px; font-family: var(--font-ui); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); }
+.track-row { border-radius: 16px; box-shadow: var(--card-shadow); border-color: transparent; }
+.track-empty { border-radius: 16px; }
+.cta {
+  font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: .16em;
+  border-radius: 18px; height: 58px; position: relative;
+}
+.cta::after {
+  content: "→"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-ui); font-weight: 400; font-size: 16px; opacity: .65; letter-spacing: 0;
+}
+.home-cta .cta:first-child::after { content: "→"; }
+
+/* 底部导航：细分隔线 + 小圆点 */
+.bottom-nav { background: var(--bg); border-top: 1px solid var(--line); height: 66px; }
+.nav-item { font-family: var(--font-ui); color: var(--ink-3); gap: 4px; }
+.nav-item.on { color: var(--ink); }
+.nav-item.on::after {
+  content: ""; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
+}
+
+/* 专注页 */
+.focus-page { --clock-size: 66px; }
+.focus-task { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: .03em; }
+.focus-round { letter-spacing: .16em; font-size: 10.5px; }
+.ring-track, .ring-prog { stroke-width: 5; }
+.clock-digits { font-weight: 500; letter-spacing: .01em; }
+.focus-endat { font-family: var(--font-display); font-size: 13px; letter-spacing: .06em; color: var(--ink-2); }
+.focus-env { border-radius: 22px; background: var(--surface); border-color: var(--line); box-shadow: var(--card-shadow); }
+.round-btn { background: var(--btn-bg); color: var(--btn-ink); box-shadow: 0 14px 28px -16px rgba(43, 36, 27, .55); }
+.focus-controls .txt-btn { font-family: var(--font-display); font-size: 14px; letter-spacing: .08em; }
+.focus-hint { letter-spacing: .14em; }
+.break-pause { border-radius: 50%; border-color: var(--line-strong); }
+.focus-page.minimal .clock-digits { font-weight: 500; }
+
+/* 结束提醒页：暖墨底 + 衬线标题 + 描边徽章 */
+.endpage { --end-bg: #1B1813; --end-ink: #F4EFE6; --end-ink-2: rgba(244, 239, 230, .62); --end-btn-bg: #F4EFE6; --end-btn-ink: #1B1813; background: radial-gradient(110% 60% at 50% 8%, #26211A 0%, #1B1813 70%); }
+.end-mark { background: transparent; border: 1px solid var(--accent); color: var(--accent); box-shadow: none; width: 68px; height: 68px; }
+.end-title { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: .06em; }
+.end-actions .cta { font-family: var(--font-display); letter-spacing: .06em; }
+.end-actions .cta::after { content: none; }
+
+/* 封锁遮罩：暖黑 + 衬线时间 */
+.overlay-page { --overlay-bg: #14110E; --overlay-ink: #F3EDE1; --overlay-ink-2: rgba(243, 237, 225, .6); --overlay-btn-bg: #F3EDE1; --overlay-btn-ink: #14110E; background: radial-gradient(100% 55% at 50% 22%, #231E18 0%, #14110E 72%); }
+.ov-title { font-family: var(--font-display); font-weight: 600; font-size: 34px; letter-spacing: .12em; }
+.ov-time { font-family: var(--font-display); font-size: 78px; font-weight: 500; }
+.ov-btn { font-family: var(--font-display); letter-spacing: .1em; }
+
+/* 引导 */
+.ob-title { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: .03em; }
+.ob-sub { font-family: var(--font-display); font-size: 15px; line-height: 1.9; }
+.ob-mark { border-radius: 22px; }
+.perm-item { border-radius: 16px; box-shadow: var(--card-shadow); border-color: transparent; }
+
+/* 弹层 / 弹窗 / 导航标题 */
+.tab-head h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: .06em; }
+.sheet-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: .03em; }
+.modal-title { font-family: var(--font-display); font-size: 19px; letter-spacing: .03em; }
+.search-box { background: var(--bg); border-color: var(--line); }
+.stat-card, .hm-wrap { border-radius: 18px; box-shadow: var(--card-shadow); border-color: transparent; }
+.bar { border-radius: 4px 4px 1px 1px; }
+.stat-val { font-family: var(--font-display); font-weight: 600; }
+.seg { background: var(--surface-2); }
+.seg-btn.on { background: var(--surface); }
+.set-card { box-shadow: var(--card-shadow); border-color: transparent; }
+.profile, .sum-name { font-family: var(--font-ui); }

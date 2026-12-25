@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>番茄钟原型 · 方案 A 暖纸</title>
+<link rel="stylesheet" href="assets/pomo-base.css">
+<link rel="stylesheet" href="assets/theme-a.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <div class="side-kicker">番茄钟 · 原型方案 A</div>
+    <h1>暖纸</h1>
+    <p>纸感米白、衬线大时钟与克制的细线。像一本摊开的笔记本：安静、有温度，开始只需要三步。</p>
+    <div class="side-demo">
+      <div class="side-label">原型演示工具（仅原型可见）</div>
+      <button class="demo-btn" data-demo="leave" disabled>模拟离开 App（触发封锁遮罩）</button>
+      <button class="demo-btn" data-demo="fast" disabled>跳过本段（快进到本段结束）</button>
+      <button class="demo-btn" data-demo="onboard">重新查看权限引导</button>
+      <button class="demo-btn" data-demo="reset">重置演示数据（清空首次引导标记）</button>
+    </div>
+    <div class="side-links">
+      <a href="index.html">← 返回三个方案对比</a>
+      <a href="design.md">产品设计文档 design.md</a>
+    </div>
+  </aside>
+  <div class="phone-wrap">
+    <div class="phone" id="phone"></div>
+    <div class="phone-caption">方案 A · 暖纸 — 390 × 844 可交互原型</div>
+  </div>
+</div>
+<script src="assets/pomo-core.js"></script>
+<script src="assets/pomo-ui.js"></script>
+<script>
+  PomoUI.mount({ concept: 'a', theme: 'light', accent: '#E5484D', accentName: '番茄红', clockStyle: 'ring', onboardKey: 'pomo-a-onboard-v1' });
+</script>
+</body>
+</html>
